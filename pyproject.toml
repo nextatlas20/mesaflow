@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mesaflow"
+version = "2.6.1"
+description = "Lightweight event-processing toolkit"
+requires-python = ">=3.9"
+dependencies = [
+    "orjson>=3.9,<4",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
