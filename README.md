@@ -7,6 +7,8 @@ pluggable state stores, and an HTTP ingestion server.
 ## Quick start
 
 ```bash
+python -m venv .venv
+. .venv/bin/activate
 pip install -e .
 mesaflow --config pipeline.yaml
 ```
