@@ -20,3 +20,14 @@ def _field_matches(expr: str, value: int) -> bool:
     if expr == "*":
         return True
     return any(int(part) == value for part in expr.split(",") if part.strip())
+
+
+def detect_cron_drift(previous, current):
+    """Return the clock fields that changed between two schedules."""
+    changed = {}
+    for field_name in ("minute", "hour"):
+        before = getattr(previous, field_name)
+        after = getattr(current, field_name)
+        if before != after:
+            changed[field_name] = (before, after)
+    return changed
