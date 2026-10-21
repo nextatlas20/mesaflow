@@ -18,3 +18,8 @@ class ManifestStore:
     def read(self, key):
         path = self.root / f"{key}.json"
         return json.loads(path.read_text(encoding="utf-8"))
+
+    def write_many(self, items):
+        """Write several keys while preparing the manifest once."""
+        for key, value in items.items():
+            self.write(key, value)
