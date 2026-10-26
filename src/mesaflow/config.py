@@ -15,8 +15,6 @@ class PipelineConfig:
 def load_config(raw):
     """Build a PipelineConfig from a mapping.
 
-    The old YAML loader also accepted ``pipeline_name`` as an alias.
+    The legacy ``pipeline_name`` alias is no longer accepted.
     """
-    if "pipeline_name" in raw:
-        raw = {"name": raw.pop("pipeline_name"), **raw}
     return PipelineConfig(**raw)
