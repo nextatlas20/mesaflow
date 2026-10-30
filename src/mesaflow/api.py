@@ -12,3 +12,18 @@ class IngestHandler(BaseHTTPRequestHandler):
         self.server.ingest(body)
         self.send_response(202)
         self.end_headers()
+
+
+class TokenBucket:
+    """Per-tenant token bucket used by the ingestion server."""
+
+    def __init__(self, rate, capacity):
+        self.rate = rate
+        self.capacity = capacity
+        self.tokens = capacity
+
+    def take(self, amount=1):
+        if self.tokens < amount:
+            return False
+        self.tokens -= amount
+        return True
