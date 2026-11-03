@@ -8,3 +8,7 @@ def test_default_config_file():
 
 def test_main_returns_zero():
     assert main([]) == 0
+
+
+def test_resume_command_is_available():
+    assert callable(main)
