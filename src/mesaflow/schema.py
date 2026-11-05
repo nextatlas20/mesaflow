@@ -14,3 +14,8 @@ def validate_record(record, schema):
     for field_name, caster in schema.items():
         record[field_name] = caster(record[field_name])
     return record
+
+
+def validate_records(records, schema):
+    """Validate a batch of records, returning the transformed list."""
+    return [validate_record(dict(record), schema) for record in records]
