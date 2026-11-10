@@ -12,3 +12,6 @@ def test_main_returns_zero():
 
 def test_resume_command_is_available():
     assert callable(main)
+
+
+# NOTE: the experimental uvloop harness was reverted.
