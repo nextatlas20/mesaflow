@@ -10,7 +10,9 @@ class Histogram:
         self.width_ms = width_ms
         self._buckets = defaultdict(int)
 
-    def observe(self, value_ms):
+    def observe(self, value_ms, is_retry=False):
+        if is_retry:
+            return
         bucket = int(value_ms // self.width_ms) * self.width_ms
         self._buckets[bucket] += 1
 
