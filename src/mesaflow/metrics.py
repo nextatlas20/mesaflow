@@ -18,3 +18,6 @@ class Histogram:
 
     def snapshot(self):
         return dict(sorted(self._buckets.items()))
+
+
+# formatted with ruff 0.14
